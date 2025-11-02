@@ -1,6 +1,6 @@
 body {
   font-family: 'Poppins', sans-serif;
-  background: linear-gradient(135deg, #2c3e50, #4ca1af);
+  background: linear-gradient(135deg, #1f1c2c, #928dab);
   color: #fff;
   height: 100vh;
   margin: 0;
@@ -10,9 +10,10 @@ body {
 }
 
 .main-container {
-  width: 90%;
-  max-width: 1200px;
+  width: 95%;
+  max-width: 900px;
   text-align: center;
+  padding: 10px;
 }
 
 .header {
@@ -20,43 +21,46 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1em;
+  flex-wrap: wrap;
 }
 
 .app-title {
   font-weight: 600;
+  font-size: 1.3rem;
   letter-spacing: 1px;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
 }
 
 .username {
   background: rgba(255, 255, 255, 0.15);
-  padding: 6px 14px;
+  padding: 5px 12px;
   border-radius: 12px;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .controls {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 1em;
-  margin-bottom: 1.5em;
+  gap: 0.8em;
+  margin-bottom: 1.2em;
+  flex-wrap: wrap;
 }
 
 .btn-glow {
-  padding: 10px 20px;
+  padding: 12px 25px;
   border: none;
   border-radius: 30px;
   font-weight: bold;
-  letter-spacing: 1px;
   cursor: pointer;
   color: #fff;
+  font-size: 1rem;
   transition: all 0.3s ease;
 }
 
 .btn-call {
   background: linear-gradient(90deg, #00c853, #b2ff59);
-  box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.4);
 }
 .btn-call:hover {
   transform: scale(1.05);
@@ -65,7 +69,7 @@ body {
 
 .btn-hangup {
   background: linear-gradient(90deg, #d50000, #ff5252);
-  box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
 }
 .btn-hangup:hover {
   transform: scale(1.05);
@@ -102,17 +106,17 @@ body {
 .ringing {
   display: none;
   position: absolute;
-  top: 40%;
+  top: 45%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: rgba(255, 193, 7, 0.95);
-  color: black;
-  font-weight: bold;
-  font-size: 20px;
-  padding: 15px 25px;
+  background: rgba(255, 235, 59, 0.95);
+  color: #222;
+  font-weight: 600;
+  font-size: 1.2rem;
+  padding: 14px 25px;
   border-radius: 50px;
   animation: pulse 1s infinite alternate, shake 0.4s infinite ease-in-out;
-  box-shadow: 0 0 20px rgba(255, 193, 7, 0.8);
+  box-shadow: 0 0 25px rgba(255, 235, 59, 0.8);
 }
 
 @keyframes pulse {
@@ -121,18 +125,48 @@ body {
 }
 
 @keyframes shake {
-  0% { transform: translate(-50%, -50%) rotate(-1deg); }
-  50% { transform: translate(-50%, -50%) rotate(1deg); }
-  100% { transform: translate(-50%, -50%) rotate(-1deg); }
+  0% { transform: translate(-50%, -50%) rotate(-2deg); }
+  50% { transform: translate(-50%, -50%) rotate(2deg); }
+  100% { transform: translate(-50%, -50%) rotate(-2deg); }
 }
 
-/* Responsive design */
+/* Responsive Design */
 @media (max-width: 768px) {
+  .app-title {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+
+  .btn-glow {
+    width: 45%;
+    font-size: 0.9rem;
+  }
+
   #videos {
     grid-template-columns: 1fr;
+    gap: 0.8em;
   }
 
   .video-player {
     height: 250px;
+  }
+
+  .ringing {
+    font-size: 1rem;
+    padding: 10px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    background: linear-gradient(135deg, #283048, #859398);
+  }
+
+  .btn-glow {
+    width: 90%;
+  }
+
+  .video-player {
+    height: 220px;
   }
 }
