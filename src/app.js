@@ -6,6 +6,7 @@ const http = require("http");
 const { Server } = require("socket.io");
 const socketio = require("socket.io");
 const app = express();
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
@@ -25,7 +26,6 @@ const io = new Server(server, {
 });
 
 const offers = [];
-
 const connectedSockets = [];
 
 app.get("/", (req, res) => {
@@ -105,12 +105,20 @@ io.on("connection", (socket) => {
     ackFunction(offerToUpdate.offerIceCandidates);
     offerToUpdate.answer = offerObj.answer;
     offerToUpdate.answererUsername = username;
-    const foundUser = offers.find((offer) => offer.offererUsername == username);
-    foundUser.answererUsername = offerToUpdate.offererUsername;
+
+    // ✅ TUZATILGAN QISM — endi xatolik chiqmaydi
+    const foundUser = offers.find(
+      (offer) => offer.answererUsername === username
+    );
+    if (foundUser) {
+      foundUser.answererUsername = offerToUpdate.offererUsername;
+    }
+
     io.emit("connectedUsers", {
       user1: offerToUpdate.answererUsername,
       user2: offerToUpdate.offererUsername,
     });
+
     socket.to(socketIdToAnswer).emit("answerResponse", offerToUpdate);
   });
 
@@ -135,7 +143,7 @@ io.on("connection", (socket) => {
               .to(socketToSendTo.socketId)
               .emit("receivedIceCandidateFromServer", iceCandidate);
           } else {
-            console.log("Ice candidate recieved but could not find answere");
+            console.log("Ice candidate recieved but could not find answerer");
           }
         }
       }
@@ -147,6 +155,7 @@ io.on("connection", (socket) => {
         console.log("no offers available");
         return;
       }
+
       const socketToSendTo = connectedSockets.find(
         (s) => s.username === offerInOffers.offererUsername
       );
@@ -162,7 +171,6 @@ io.on("connection", (socket) => {
   });
 
   socket.on("hungUpPhone", (data) => {
-
     let sokketIdAnswer;
 
     const index = offers.findIndex(
@@ -170,7 +178,6 @@ io.on("connection", (socket) => {
     );
 
     if (index !== -1) {
-
       offers.forEach((item) => {
         if (item.offererUsername == offers[index].answererUsername) {
           item.answererUsername = null;
@@ -179,7 +186,7 @@ io.on("connection", (socket) => {
       });
 
       console.log(sokketIdAnswer);
-      socket.to(sokketIdAnswer).emit('answerUserHangup', 'check');
+      socket.to(sokketIdAnswer).emit("answerUserHangup", "check");
       offers.splice(index, 1);
     }
   });
